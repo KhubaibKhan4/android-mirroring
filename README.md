@@ -12,6 +12,10 @@
 **Android Mirroring** is a small native Mac app that shows your Android phone in a window on your Mac, like iPhone Mirroring does for iPhones. Click to tap, drag to swipe, scroll with your trackpad and type with your keyboard. It works over a USB cable or Wi-Fi, and it lives in your menu bar.
 
 <p align="center">
+  <a href="docs/video/android-mirroring-promo.mp4"><img src="docs/images/video-poster.jpg" alt="Watch the 30-second tour of Android Mirroring, with sound" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/features.png" alt="Plug in or go wireless. Use it like a phone. Always one click away." width="100%">
 </p>
 
@@ -99,6 +103,8 @@ cd android-mirroring && ./build.sh
 ```
 
 The app is built to `build/Android Mirroring.app`. It's an ordinary Swift package, so you can also open `Package.swift` in Xcode.
+
+The promo video is made from [`docs/video-src/promo.html`](docs/video-src/promo.html): run `node docs/video-src/render.mjs out.mp4` (needs Google Chrome and ffmpeg).
 
 ### How it works
 

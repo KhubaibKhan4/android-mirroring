@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Android Mirroring promo</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body {
+  position: relative;
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+  color: #f2f7f4; -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1300px 760px at 72% 45%, rgba(46, 204, 122, 0.20), transparent 70%),
+    radial-gradient(900px 600px at 5% 100%, rgba(46, 204, 122, 0.10), transparent 70%),
+    linear-gradient(160deg, #0b1712 0%, #040806 100%);
+}
+.abs { position: absolute; }
+#grid { inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 60% 45%, black 15%, transparent 75%); }
+
+/* Intro and outro */
+.center { left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#intro { top: 250px; }
+#intro img, #outro img { width: 190px; height: 190px; filter: drop-shadow(0 20px 50px rgba(61,220,132,0.4)); }
+h1 { font-size: 112px; font-weight: 700; letter-spacing: -4px; line-height: 1; margin-top: 26px; }
+h1 span { background: linear-gradient(90deg,#3ddc84,#a7f3c8); -webkit-background-clip: text; color: transparent; }
+.tag { font-size: 38px; color: #a9c2b4; margin-top: 26px; }
+#outro { top: 210px; }
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 999px; font-size: 26px; font-weight: 500;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #d5e6dc; }
+.pill.cta { background: linear-gradient(135deg,#3ddc84,#12a35f); color: #04140c; font-weight: 700; border: none; box-shadow: 0 14px 40px rgba(61,220,132,0.35); }
+.row { display: flex; gap: 18px; margin-top: 44px; }
+.small { font-size: 24px; color: #7f9b8b; margin-top: 30px; }
+
+/* Desktop */
+#menubar { left: 0; right: 0; top: 0; height: 36px; background: rgba(255,255,255,0.06); backdrop-filter: blur(20px);
+  display: flex; align-items: center; padding: 0 22px; gap: 26px; font-size: 16px; color: rgba(255,255,255,0.75);
+  border-bottom: 1px solid rgba(255,255,255,0.06); }
+#menubar b { color: white; font-weight: 700; }
+#menubar .right { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+#menubar .ph { width: 11px; height: 18px; border: 2px solid #3ddc84; border-radius: 3px; }
+
+/* Captions */
+.caption { left: 150px; top: 370px; width: 900px; }
+.caption h2 { font-size: 84px; font-weight: 700; letter-spacing: -2.5px; line-height: 1.04; }
+.caption h2 em { font-style: normal; color: #3ddc84; }
+.caption p { font-size: 32px; color: #a9c2b4; margin-top: 26px; line-height: 1.4; max-width: 780px; }
+#capD { top: 220px; }
+
+/* Phone window */
+#win { left: 1290px; top: 120px; width: 410px; height: 870px; border-radius: 28px; overflow: hidden; background: #000;
+  box-shadow: 0 50px 120px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.14), 0 0 120px rgba(61,220,132,0.20); }
+.bar { height: 40px; background: #141414; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.tl { width: 13px; height: 13px; border-radius: 50%; }
+.bar .name { margin-left: 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); flex: 1; }
+.nav { display: flex; gap: 18px; align-items: center; }
+.nav .back { width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 10px solid rgba(255,255,255,0.85); }
+.nav .home { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85); }
+.nav .rec { width: 13px; height: 13px; border-radius: 3px; border: 2px solid rgba(255,255,255,0.85); }
+.screen { position: relative; height: 830px; overflow: hidden;
+  background: radial-gradient(120% 70% at 20% 10%, #5b8cff 0%, transparent 60%),
+              radial-gradient(100% 60% at 90% 70%, #ff7eb3 0%, transparent 60%),
+              linear-gradient(170deg, #7e6cf2 0%, #3a2f9e 55%, #1c1650 100%); }
+.status { position: absolute; top: 10px; left: 22px; right: 22px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.95); z-index: 5; }
+#home { position: absolute; inset: 0; padding: 50px 24px 0; }
+.clock { color: white; font-weight: 300; font-size: 64px; letter-spacing: -2px; }
+.date { color: rgba(255,255,255,0.88); font-size: 17px; margin-bottom: 34px; }
+.apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 18px; }
+.app { aspect-ratio: 1; border-radius: 18px; box-shadow: 0 5px 14px rgba(0,0,0,0.25); }
+.dock { position: absolute; left: 18px; right: 18px; bottom: 34px; height: 88px; border-radius: 28px;
+  background: rgba(255,255,255,0.2); display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; padding: 12px 16px; }
+.gesture { position: absolute; bottom: 12px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: rgba(255,255,255,0.85); z-index: 6; }
+#msgIcon { position: relative; }
+#msgIcon::after { content: ""; position: absolute; left: 26%; top: 28%; width: 48%; height: 36%; background: white; border-radius: 10px; }
+
+/* Chat app */
+#chat { position: absolute; inset: 0; background: #f3f5f7; color: #111; transform-origin: 38% 93%; }
+#chat .head { height: 104px; padding: 44px 20px 0; background: white; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #e5e8ec; position: relative; z-index: 2; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#ffb74d,#f06292); }
+#chat .head b { font-size: 19px; }
+#chat .head span { display: block; font-size: 13px; color: #6b7280; }
+#list { position: absolute; top: 104px; left: 0; right: 0; bottom: 84px; overflow: hidden; }
+#msgs { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.b { max-width: 78%; padding: 12px 16px; border-radius: 20px; font-size: 17px; line-height: 1.35; }
+.b.them { background: white; align-self: flex-start; border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+.b.me { background: #1fae63; color: white; align-self: flex-end; border-bottom-right-radius: 6px; }
+.day { align-self: center; font-size: 13px; color: #8a929c; }
+#inputBar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: white; border-top: 1px solid #e5e8ec; display: flex; align-items: center; gap: 12px; padding: 0 14px 18px; }
+#field { flex: 1; height: 46px; border-radius: 23px; background: #f1f3f5; border: 2px solid transparent; display: flex; align-items: center; padding: 0 18px; font-size: 17px; color: #111; white-space: nowrap; overflow: hidden; }
+#field .ph { color: #9aa1a9; }
+#caret { display: inline-block; width: 2px; height: 22px; background: #1fae63; margin-left: 1px; }
+#send { width: 46px; height: 46px; border-radius: 50%; background: #1fae63; position: relative; }
+#send::after { content: ""; position: absolute; left: 15px; top: 13px; border-left: 18px solid white; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+
+/* Keycap */
+#keycap { left: 150px; top: 690px; display: flex; gap: 18px; align-items: center; }
+.key { min-width: 110px; height: 110px; padding: 0 26px; border-radius: 22px; background: linear-gradient(180deg,#2a332e,#1a201d);
+  border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 8px 0 #0c100e, 0 18px 40px rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 600; color: #eaf5ef; }
+.key.small { min-width: 150px; font-size: 34px; }
+.plus { font-size: 44px; color: #7f9b8b; }
+
+/* Launcher replica */
+#launcher { left: 150px; top: 520px; width: 560px; border-radius: 22px; background: linear-gradient(180deg,#121a16,#070b09);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.12); padding: 18px 22px 24px; }
+#launcher .dots { display: flex; gap: 8px; margin-bottom: 18px; }
+#launcher .title { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; margin-bottom: 20px; }
+#launcher .title img { width: 44px; height: 44px; }
+.card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px; position: relative; }
+.card .top { display: flex; align-items: center; gap: 16px; }
+.glyph { width: 26px; height: 42px; border: 3px solid #3ddc84; border-radius: 6px; }
+.card b { font-size: 21px; display: block; }
+.st { display: flex; align-items: center; gap: 8px; font-size: 16px; color: #9fb3a8; margin-top: 4px; }
+.st svg { width: 18px; height: 18px; }
+.more { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; gap: 3px; }
+.more i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.8); display: block; }
+.stopBtn { margin-top: 16px; height: 48px; border-radius: 12px; background: #d94b4b; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; }
+#menu { right: 14px; top: 64px; width: 230px; padding: 6px; border-radius: 12px; background: rgba(40,46,43,0.98); border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5); font-size: 17px; }
+#menu div { padding: 9px 12px; border-radius: 7px; }
+#menu .hl { background: #2f8f5c; }
+#spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.2); border-top-color: #3ddc84; }
+
+/* Cursor and tap ripple */
+#cursor { width: 34px; height: 44px; z-index: 50; left: 0; top: 0; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5)); }
+#ripple { width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 3px solid white; background: rgba(255,255,255,0.25); z-index: 49; }
+#wifiPulse { left: 1495px; top: 60px; width: 0; }
+</style>
+</head>
+<body>
+<div id="grid" class="abs"></div>
+
+<div id="intro" class="abs center">
+  <img src="../images/icon.png" alt="">
+  <h1>Android <span>Mirroring</span></h1>
+  <div class="tag">Your Android phone, in a window on your Mac.</div>
+</div>
+
+<div id="menubar" class="abs">
+  <b>Android Mirroring</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+  <span class="right"><span class="ph"></span><span>Fri Dec 18&nbsp;&nbsp;9:41 AM</span></span>
+</div>
+
+<div id="capA" class="abs caption"><h2>Your phone,<br><em>on your Mac.</em></h2><p>See and use your Android phone in its own window, right next to your work.</p></div>
+<div id="capB" class="abs caption"><h2>Click to tap.<br><em>Drag to swipe.</em></h2><p>Your mouse and trackpad work just like your finger.</p></div>
+<div id="capC" class="abs caption"><h2>Type with your<br><em>real keyboard.</em></h2><p>Reply to messages without picking up your phone. ⌘V pastes from your Mac.</p></div>
+<div id="capD" class="abs caption"><h2>USB or <em>Wi-Fi.</em></h2><p>Plug in once, then go wireless in one click.</p></div>
+
+<div id="keycap" class="abs"><div class="key" id="keyChar">R</div><span class="plus">·</span><div class="key small">⌘ V</div></div>
+
+<div id="launcher" class="abs">
+  <div class="dots"><span class="tl" style="background:#ff5f57"></span><span class="tl" style="background:#febc2e"></span><span class="tl" style="background:#28c840"></span></div>
+  <div class="title"><img src="../images/icon.png" alt="">Android Mirroring</div>
+  <div class="card">
+    <div class="top">
+      <div class="glyph"></div>
+      <div><b>My Android Phone</b>
+        <div class="st"><span id="stIcon"></span><span id="stText">USB · Mirroring</span><span id="spinner"></span></div></div>
+      <div class="more" id="moreBtn"><i></i><i></i><i></i></div>
+    </div>
+    <div class="stopBtn">■&nbsp;&nbsp;Stop Mirroring</div>
+    <div id="menu" class="abs"><div id="menuItem">Switch to Wi-Fi</div><div>Disconnect</div></div>
+  </div>
+</div>
+
+<div id="win" class="abs">
+  <div class="bar">
+    <span class="tl" style="background:#ff5f57"></span><span class="tl" style="background:#febc2e"></span><span class="tl" style="background:#28c840"></span>
+    <span class="name">My Android Phone</span>
+    <span class="nav"><span class="back"></span><span class="home"></span><span class="rec"></span></span>
+  </div>
+  <div class="screen" id="screen">
+    <div class="status"><span id="sbTime">9:41</span><span>5G ▮▮▮ 86%</span></div>
+    <div id="home">
+      <div class="clock">9:41</div>
+      <div class="date">Friday, December 18</div>
+      <div class="apps">
+        <div class="app" style="background:linear-gradient(135deg,#ffb74d,#f57c00)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#4fc3f7,#0288d1)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#81c784,#2e7d32)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#f06292,#c2185b)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#ffffff,#d7dbe0)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#ba68c8,#6a1b9a)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#ffd54f,#ffa000)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#4db6ac,#00796b)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#e57373,#c62828)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#90a4ae,#455a64)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#7986cb,#283593)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#aed581,#558b2f)"></div>
+      </div>
+      <div class="dock">
+        <div class="app" style="background:linear-gradient(135deg,#66bb6a,#1b5e20)"></div>
+        <div class="app" id="msgIcon" style="background:linear-gradient(135deg,#34d17c,#14864a)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#ffffff,#cfd8dc)"></div>
+        <div class="app" style="background:linear-gradient(135deg,#26c6da,#00838f)"></div>
+      </div>
+    </div>
+    <div id="chat">
+      <div class="head"><div class="avatar"></div><div><b>Sam</b><span>Online</span></div></div>
+      <div id="list"><div id="msgs">
+        <div class="day">Yesterday</div>
+        <div class="b them">Did you see the new release?</div>
+        <div class="b me">Yes! Installing it now</div>
+        <div class="b them">It mirrors my whole phone to my Mac 🤯</div>
+        <div class="b me">Same here. So much easier for work</div>
+        <div class="b them">Are we still on for dinner tonight?</div>
+        <div class="day">Today</div>
+        <div class="b them">Table is booked for 7</div>
+        <div class="b them">Let me know if you're running late</div>
+        <div class="b me" id="sent">Running late, see you at 7:15!</div>
+      </div></div>
+      <div id="inputBar"><div id="field"><span id="typed"></span><span id="caret"></span><span class="ph" id="ph">Message</span></div><div id="send"></div></div>
+    </div>
+    <div class="gesture"></div>
+  </div>
+</div>
+
+<div id="outro" class="abs center">
+  <img src="../images/icon.png" alt="">
+  <h1>Android <span>Mirroring</span></h1>
+  <div class="row"><span class="pill cta">Download free for Mac</span><span class="pill">github.com/KhubaibKhan4/android-mirroring</span></div>
+  <div class="small">Open source · macOS 15 or later · Apple Silicon and Intel</div>
+</div>
+
+<div id="ripple" class="abs"></div>
+<svg id="cursor" class="abs" viewBox="0 0 34 44"><path d="M3 2 L3 33 L10.5 26 L16 39 L21.5 36.8 L16.2 24.3 L26.5 24.3 Z" fill="black" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const show = (el, o, tf = '') => { el.style.opacity = o; el.style.transform = tf; el.style.visibility = o <= 0.001 ? 'hidden' : 'visible'; };
+const window2 = (t, a, b, fi = 0.5, fo = 0.4) => Math.min(easeOut(prog(t, a, a + fi)), 1 - ease(prog(t, b - fo, b)));
+
+const WIFI = '<svg viewBox="0 0 24 24" fill="none" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="#3ddc84"/></svg>';
+const USB = '<svg viewBox="0 0 24 24" fill="none" stroke="#9fb3a8" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="3" width="10" height="8" rx="1.5"/><path d="M12 11v10"/><path d="M10 6h1M13 6h1"/></svg>';
+
+const TYPED = 'Running late, see you at 7:15!';
+const T = { intro: [0, 3.6], A: [3.9, 8.2], B: [8.2, 13.6], C: [13.6, 19.2], D: [19.2, 24.2], outro: [24.4, 30] };
+const DURATION = 30;
+
+// Cursor path: list of [time, x, y]; moves are eased between keyframes.
+function cursorAt(t, keys) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const [t0, x0, y0] = keys[i - 1], [t1, x1, y1] = keys[i];
+      const k = ease(prog(t, t0, t1));
+      return [lerp(x0, x1, k), lerp(y0, y1, k)];
+    }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+
+function centerOf(el) {
+  const r = el.getBoundingClientRect();
+  return [r.left + r.width / 2, r.top + r.height / 2];
+}
+
+function render(t) {
+  // Intro
+  const intro = window2(t, 0.2, T.intro[1], 0.8, 0.5);
+  show($('intro'), intro, `translateY(${(1 - easeOut(prog(t, 0.2, 1.2))) * 40}px) scale(${lerp(0.96, 1, easeOut(prog(t, 0.2, 1.4)))})`);
+  $('intro').querySelector('img').style.transform = `scale(${t < 0.2 ? 0 : back(clamp((t - 0.2) / 0.7))})`;
+
+  // Desktop and phone window
+  const desk = window2(t, T.A[0] - 0.2, T.outro[0] + 0.2, 0.6, 0.6);
+  show($('menubar'), desk, `translateY(${(1 - desk) * -36}px)`);
+  const winIn = prog(t, T.A[0], T.A[0] + 0.9);
+  const winOut = ease(prog(t, T.outro[0] - 0.4, T.outro[0] + 0.3));
+  show($('win'), Math.min(easeOut(winIn), 1 - winOut),
+       `translateY(${(1 - back(winIn)) * 120 + winOut * 60}px) scale(${lerp(0.85, 1, back(winIn)) - winOut * 0.05})`);
+  $('sbTime').textContent = t > 16 ? '9:42' : '9:41';
+  document.querySelector('.status').style.color = t > 9.9 ? '#111' : 'rgba(255,255,255,0.95)';
+
+  // Captions
+  for (const [id, [a, b]] of [['capA', T.A], ['capB', T.B], ['capC', T.C], ['capD', T.D]]) {
+    const o = window2(t, a + 0.3, b, 0.6, 0.45);
+    show($(id), o, `translateX(${(1 - easeOut(prog(t, a + 0.3, a + 1.0))) * -50}px)`);
+  }
+
+  // Chat app opens from the Messages icon at 9.5s
+  const open = prog(t, 9.5, 10.15);
+  const ok = easeOut(open);
+  show($('chat'), open > 0 ? Math.min(1, open * 3) : 0, `scale(${lerp(0.12, 1, ok)})`);
+  $('chat').style.borderRadius = `${lerp(18, 0, ok)}px`;
+  show($('home'), 1 - ease(prog(t, 9.6, 10.1)), `scale(${lerp(1, 0.94, ok)})`);
+
+  // Drag to scroll the conversation (11.0–12.4), then it eases back down for typing
+  const drag = ease(prog(t, 11.0, 12.3)) - ease(prog(t, 13.0, 13.7));
+  const sent = easeOut(prog(t, 18.0, 18.35));
+  $('msgs').style.transform = `translateY(${-40 - drag * 150 - sent * 0}px)`;
+  show($('sent'), sent, `translateY(${(1 - sent) * 20}px) scale(${lerp(0.9, 1, sent)})`);
+
+  // Typing 14.6–17.4
+  const n = Math.round(clamp((t - 14.6) / 2.8) * TYPED.length);
+  const shown = t >= 18.0 ? '' : TYPED.slice(0, n);
+  $('typed').textContent = shown;
+  $('ph').style.display = shown ? 'none' : 'inline';
+  const focused = t > 14.15 && t < 18.0;
+  $('caret').style.display = focused && (Math.floor(t * 2.2) % 2 === 0 || (t > 14.6 && t < 17.4)) ? 'inline-block' : 'none';
+  $('field').style.borderColor = focused ? '#1fae63' : 'transparent';
+
+  // Keycap shows the key being typed
+  const keyO = window2(t, T.C[0] + 0.9, T.C[1], 0.5, 0.45);
+  show($('keycap'), keyO, `translateY(${(1 - keyO) * 20}px)`);
+  const ch = n > 0 && n <= TYPED.length ? TYPED[Math.max(0, n - 1)] : 'R';
+  $('keyChar').textContent = ch === ' ' ? 'space' : ch.toUpperCase();
+  $('keyChar').style.fontSize = ch === ' ' ? '34px' : '52px';
+  const pressPhase = ((t - 14.6) / (2.8 / TYPED.length)) % 1;
+  const pressed = t > 14.6 && t < 17.4 && pressPhase < 0.45;
+  $('keyChar').style.transform = pressed ? 'translateY(6px)' : '';
+  $('keyChar').style.boxShadow = pressed ? '0 2px 0 #0c100e, 0 10px 30px rgba(61,220,132,0.35)' : '';
+  $('keyChar').style.borderColor = pressed ? '#3ddc84' : '';
+
+  // Launcher: switch to Wi-Fi (scene D)
+  const lo = window2(t, T.D[0] + 0.8, T.D[1], 0.6, 0.45);
+  show($('launcher'), lo, `translateY(${(1 - easeOut(prog(t, T.D[0] + 0.8, T.D[0] + 1.6))) * 60}px)`);
+  const switching = t >= 21.75 && t < 22.6;
+  const wifi = t >= 22.6;
+  $('stIcon').innerHTML = wifi ? WIFI : USB;
+  $('stText').textContent = switching ? 'Switching to Wi-Fi…' : wifi ? 'Wi-Fi · Mirroring' : 'USB · Mirroring';
+  $('stText').style.color = wifi ? '#3ddc84' : '#9fb3a8';
+  $('spinner').style.display = switching ? 'inline-block' : 'none';
+  $('spinner').style.transform = `rotate(${t * 720}deg)`;
+  const menuO = t >= 21.0 && t < 21.75 ? easeOut(prog(t, 21.0, 21.15)) : 0;
+  show($('menu'), menuO, `scale(${lerp(0.95, 1, menuO)})`);
+  $('menuItem').className = t > 21.4 ? 'hl' : '';
+
+  // Outro
+  const out = easeOut(prog(t, T.outro[0] + 0.3, T.outro[0] + 1.2));
+  show($('outro'), out, `translateY(${(1 - out) * 40}px)`);
+  $('outro').querySelector('img').style.transform = `scale(${back(prog(t, T.outro[0] + 0.3, T.outro[0] + 1.0))})`;
+
+  // Cursor
+  const msg = centerOf($('msgIcon'));
+  const field = centerOf($('field'));
+  const more = centerOf($('moreBtn'));
+  const item = centerOf($('menuItem'));
+  const keys = [
+    [8.6, 1060, 760], [9.3, msg[0], msg[1]],
+    [10.5, msg[0], msg[1]], [10.9, 1500, 780], [11.0, 1500, 780], [12.3, 1500, 480], [12.8, 1540, 520],
+    [13.9, field[0] - 40, field[1]], [17.5, field[0] - 40, field[1]], [17.9, 1652, field[1]], [18.6, 1700, 990],
+    [20.4, 1700, 990], [20.9, more[0], more[1]], [21.15, more[0], more[1]], [21.4, item[0], item[1]], [22.4, 1000, 900],
+  ];
+  const [cx, cy] = cursorAt(t, keys);
+  const cursorO = Math.min(window2(t, 8.5, 13.4, 0.3, 0.2) + window2(t, 13.6, 18.7, 0.3, 0.3) + window2(t, 20.1, 22.6, 0.3, 0.3), 1);
+  $('cursor').style.left = `${cx - 3}px`;
+  $('cursor').style.top = `${cy - 2}px`;
+  show($('cursor'), cursorO);
+
+  // Tap ripples: clicks and the drag's touch point
+  const clicks = [9.3, 14.1, 17.9, 21.0, 21.6];
+  let r = 0, rx = cx, ry = cy;
+  for (const c of clicks) if (t >= c && t < c + 0.45) r = prog(t, c, c + 0.45);
+  const dragging = t >= 11.0 && t <= 12.3;
+  if (dragging) {
+    show($('ripple'), 0.9, 'scale(0.55)');
+  } else if (r > 0) {
+    show($('ripple'), 1 - r, `scale(${lerp(0.3, 1.1, easeOut(r))})`);
+  } else {
+    show($('ripple'), 0);
+  }
+  $('ripple').style.left = `${rx}px`;
+  $('ripple').style.top = `${ry}px`;
+}
+
+window.render = render;
+window.DURATION = DURATION;
+render(0);
+</script>
+</body>
+</html>
